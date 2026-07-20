@@ -19,9 +19,9 @@ This document tracks the active phases, milestones, and gate exit criteria of th
 
 #### Phase 1: Disk I/O & Slotted-Page Storage
 * **Status**: Active
-* **Subphase 1.1: Project Setup & Module Initialization** - Active
-* **Subphase 1.2: Raw Disk Engine Implementation** - Active
-* **Subphase 1.3: Slotted Page Layout & Serialization** - Not Started
+* **Subphase 1.1: Project Setup & Module Initialization** - Done
+* **Subphase 1.2: Raw Disk Engine Implementation** - Done
+* **Subphase 1.3: Slotted Page Layout & Serialization** - Active
 * **Subphase 1.4: Slotted Page Row Data Insertion** - Not Started
 * **Target**: Build `DiskEngine` utilizing direct low-level I/O (`O_SYNC`, `syscall.Fdatasync`) and slotted-page storage manager.
 * **Gate Exit Condition**: Survival of simulated process crash (`os.Exit(1)`) mid-write without losing committed database pages.
