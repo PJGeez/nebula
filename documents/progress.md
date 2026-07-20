@@ -18,17 +18,20 @@ This document tracks the active phases, milestones, and gate exit criteria of th
 * **Unique Point Design**: Selected **Time-Travel Snapshot Queries & MVCC-Aware Delta Streaming** as the engine's core USP.
 
 #### Phase 1: Disk I/O & Slotted-Page Storage
-* **Status**: Active
+* **Status**: Completed
 * **Subphase 1.1: Project Setup & Module Initialization** - Done
 * **Subphase 1.2: Raw Disk Engine Implementation** - Done
-* **Subphase 1.3: Slotted Page Layout & Serialization** - Active
-* **Subphase 1.4: Slotted Page Row Data Insertion** - Not Started
+* **Subphase 1.3: Slotted Page Layout & Serialization** - Done
+* **Subphase 1.4: Slotted Page Row Data Insertion** - Done
 * **Target**: Build `DiskEngine` utilizing direct low-level I/O (`O_SYNC`, `syscall.Fdatasync`) and slotted-page storage manager.
 * **Gate Exit Condition**: Survival of simulated process crash (`os.Exit(1)`) mid-write without losing committed database pages.
 
-### Phase 2: Indexing & In-Memory Buffer Pool
-* **Status**: Not Started
-* **Target**: Clock/LRU page replacement policy with zero GC allocation overhead during lookups.
+#### Phase 2: Indexing & In-Memory Buffer Pool
+* **Status**: Active
+* **Subphase 2.1: Buffer Pool Manager with Clock Replacement** - Active
+* **Subphase 2.2: Indexing Engine (B+Tree)** - Not Started
+* **Target**: Eliminate full-table scans and prevent out-of-memory (OOM) crashes by manually swapping memory pages to disk.
+* **Gate Exit Condition**: Zero memory allocations (0 allocs/op via Go benchmarks) during steady-state read/write index lookups.
 
 ### Phase 3: Transaction Management & MVCC Engine
 * **Status**: Not Started
